@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>國中英文句型特訓班</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🇬🇧 國中英文句型特訓</h1>
+      <div class="controls">
+        <select id="grade-select" aria-label="選擇年級">
+          <option value="all">全部年級</option>
+          <option value="7">七年級（國一）</option>
+          <option value="8">八年級（國二）</option>
+          <option value="9">九年級（國三）</option>
+        </select>
+        <div class="score-board">
+          連勝：<span id="streak">0</span> 🔥 | 得分：<span id="score">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="quiz-card">
+      <div class="badge-row">
+        <span id="grammar-tag" class="tag">文法重點</span>
+        <span id="progress-text">第 1 / 1 題</span>
+      </div>
+
+      <p class="instruction">請點擊下方單字，拼出正確的英文句子：</p>
+      <h2 id="chinese-prompt">題目載入中...</h2>
+
+      <!-- 學生作答區 -->
+      <div id="answer-area" class="word-box answer-box" aria-label="作答區">
+        <span class="placeholder">點擊下方單字卡加入句子...</span>
+      </div>
+
+      <!-- 單字選項區 -->
+      <div id="word-bank" class="word-box bank-box" aria-label="單字選項區"></div>
+
+      <!-- 回饋與解析區 -->
+      <div id="feedback-box" class="feedback hidden">
+        <p id="feedback-title"></p>
+        <p id="feedback-explanation"></p>
+        <button id="speak-btn" type="button" class="btn-secondary">🔊 聽發音</button>
+      </div>
+
+      <!-- 操作按鈕 -->
+      <div class="action-buttons">
+        <button id="clear-btn" type="button" class="btn-outline">重新選字</button>
+        <button id="check-btn" type="button" class="btn-primary">檢查答案</button>
+        <button id="next-btn" type="button" class="btn-success hidden">下一題 ➔</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
