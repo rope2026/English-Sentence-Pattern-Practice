@@ -1,83 +1,879 @@
+
+index (1).html
+100%
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>⚔️ 國中英文句型勇者試煉</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英文句型排列大挑戰｜完整課文＋文法句型版</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; font-family: "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .app {
+      width: 100%;
+      max-width: 820px;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 24px;
+      margin-top: 8px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--primary); color: #fff; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .brand h1 { margin: 0; font-size: 20px; color: var(--text); }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: none; border-radius: 10px; padding: 9px 15px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-warn { background: #fef3c7; color: #92400e; }
+    .btn-warn:hover { background: #fde68a; }
+    .btn-danger { background: #fee2e2; color: #991b1b; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Menu */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .unit-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #f8fafc;
+    }
+    .unit-card:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+      transform: translateY(-2px);
+    }
+    .unit-card h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--primary-dark); }
+    .unit-card p { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+    .options-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      font-size: 14px;
+    }
+    .options-box label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    select {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: #fff;
+    }
+
+    /* Stats bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 600px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+    .stat-value { font-size: 18px; font-weight: 800; color: var(--text); }
+    .stat-timer-urgent { color: var(--danger) !important; animation: pulse 0.8s infinite; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .countdown-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .countdown-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--success);
+      transition: width 0.25s linear, background-color 0.25s ease;
+    }
+
+    /* Question */
+    .badge-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    .badge-distractor { background: #fef3c7; color: #92400e; }
+    .zh-prompt {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 8px 0 14px;
+      line-height: 1.5;
+      color: #0f172a;
+    }
+    .zone-label { font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .answer-zone {
+      min-height: 74px;
+      border: 2px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: #f8fafc;
+      margin-bottom: 16px;
+    }
+    .word-bank {
+      min-height: 74px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #eff6ff;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .chip {
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06);
+      user-select: none;
+      transition: all 0.12s ease;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary-dark); transform: translateY(-1px); }
+    .chip.in-answer { background: #2563eb; border-color: #1d4ed8; color: #fff; }
+    .chip.in-answer:hover { background: #1d4ed8; color: #fff; }
+
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feedback {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      display: none;
+      line-height: 1.5;
+    }
+    .feedback.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .feedback.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .feedback .ans-text { display: block; margin-top: 6px; font-weight: 800; color: #0f172a; }
+    .feedback .trap-text { display: block; margin-top: 4px; font-size: 13px; color: #92400e; }
+
+    /* Summary */
+    .summary-card { text-align: center; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .student-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .student-box input {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      min-width: 200px;
+    }
+    .hidden { display: none !important; }
+  </style>
 </head>
 <body>
-  <div class="container">
-    <!-- 遊戲化頂部狀態欄 -->
-    <header class="game-header">
-      <div class="player-info">
-        <div class="avatar-box">🧙‍♂️</div>
-        <div class="level-details">
-          <div class="level-title">
-            <span id="player-level">Lv.1</span>
-            <span id="player-rank">英文見習生</span>
-          </div>
-          <div class="xp-bar-bg">
-            <div id="xp-bar-fill" class="xp-bar-fill" style="width: 0%;"></div>
-          </div>
-          <div class="xp-text">EXP: <span id="xp-current">0</span> / <span id="xp-next">30</span></div>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">Aa</div>
+        <div>
+          <h1>英文句型排列大挑戰</h1>
+          <p>免登入即玩 · 倒數計時 · 干擾字進階 · 錯題重練</p>
         </div>
       </div>
-
-      <div class="stats-box">
-        <div id="hearts-display" class="hearts" aria-label="生命值">❤️❤️❤️</div>
-        <div class="combo-badge">🔥 <span id="streak">0</span> 連擊</div>
+      <div class="header-actions">
+        <button id="soundToggle" class="btn btn-secondary">🔊 音效開</button>
+        <button id="menuBtn" class="btn btn-secondary hidden">選單</button>
       </div>
     </header>
 
-    <!-- 年級篩選與關卡進度 -->
-    <div class="sub-bar">
-      <select id="grade-select" aria-label="選擇年級">
-        <option value="all">🌍 全部年級副本</option>
-        <option value="7">🌱 七年級（新手村）</option>
-        <option value="8">⚔️ 八年級（進階塔）</option>
-        <option value="9">👑 九年級（魔王城）</option>
-      </select>
-      <span id="progress-text" class="stage-pill">關卡 1 / 9</span>
-    </div>
+    <!-- Menu View -->
+    <section id="menuView">
+      <div class="menu-grid">
+        <div class="unit-card" data-unit="store">
+          <h3>🛒 便利商店對話篇</h3>
+          <p>Alicia & Nina｜共 7 句</p>
+        </div>
+        <div class="unit-card" data-unit="lesson5">
+          <h3>💬 Lesson 5 團體談話篇</h3>
+          <p>Nick & Bella｜共 9 句</p>
+        </div>
+        <div class="unit-card" data-unit="reading">
+          <h3>🌍 Reading ＆ Read Up</h3>
+          <p>What Are My Friends Doing?｜共 8 句</p>
+        </div>
+        <div class="unit-card" data-unit="grammar1">
+          <h3>📘 Grammar 1 現在進行式</h3>
+          <p>Yes/No 與 Wh- 問答｜共 6 句</p>
+        </div>
+        <div class="unit-card" data-unit="grammar2">
+          <h3>⏰ Grammar 2 時間與星期</h3>
+          <p>at / on 與活動時間｜共 6 句</p>
+        </div>
+        <div class="unit-card" data-unit="all">
+          <h3>🔥 全部挑戰（綜合測驗）</h3>
+          <p>全部單元合併｜共 36 句</p>
+        </div>
+      </div>
 
-    <!-- 主挑戰卡片 -->
-    <main id="quiz-card" class="quiz-card">
-      <div id="floating-score" class="floating-score hidden">+10 XP!</div>
+      <div class="options-box">
+        <label>
+          ⏱️ 每題倒數秒數：
+          <select id="timeLimitSelect">
+            <option value="20">20 秒（高手）</option>
+            <option value="30" selected>30 秒（標準）</option>
+            <option value="45">45 秒（寬裕）</option>
+            <option value="0">不限時</option>
+          </select>
+        </label>
+        <label>
+          <input type="checkbox" id="distractorToggle" checked />
+          ⚡ 加入「同類型干擾字詞」
+        </label>
+        <label>
+          干擾字數量：
+          <select id="distractorCountSelect">
+            <option value="1">1 個</option>
+            <option value="2" selected>2 個</option>
+            <option value="3">3 個</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- Game View -->
+    <section id="gameView" class="hidden">
+      <div class="stats-bar">
+        <div class="stat-box">
+          <div class="stat-label">進度</div>
+          <div class="stat-value" id="progressText">1 / 7</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">積分 / 連擊</div>
+          <div class="stat-value"><span id="scoreText">0</span> <small style="font-size:12px;color:#d97706;" id="comboText"></small></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">本題倒數</div>
+          <div class="stat-value" id="qTimerText">30s</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">過關總秒數</div>
+          <div class="stat-value" id="totalTimerText">00:00</div>
+        </div>
+      </div>
+
+      <div class="countdown-track" id="countdownTrack">
+        <div class="countdown-fill" id="countdownFill"></div>
+      </div>
 
       <div class="badge-row">
-        <span id="grammar-tag" class="tag">文法屬性</span>
+        <span class="badge" id="unitBadge">單元名稱</span>
+        <span class="badge badge-distractor hidden" id="distractorBadge">含干擾字詞</span>
       </div>
 
-      <p class="instruction">⚡ 點擊下方符文單字，發動正確英文句型：</p>
-      <h2 id="chinese-prompt">題目載入中...</h2>
+      <div class="zh-prompt" id="zhPrompt">中文題目</div>
 
-      <!-- 視覺化施法區（作答區） -->
-      <div id="answer-area" class="word-box answer-box" aria-label="作答區">
-        <span class="placeholder">點擊下方單字卡排列句型...</span>
+      <div class="zone-label">請依序點擊下方單字卡排列成正確句子（點已選卡片可退回）：</div>
+      <div class="answer-zone" id="answerZone"></div>
+
+      <div class="zone-label">單字卡庫：</div>
+      <div class="word-bank" id="wordBank"></div>
+
+      <div class="controls-row">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="clearBtn" class="btn btn-secondary">清除重排</button>
+          <button id="hintBtn" class="btn btn-warn">💡 提示一字</button>
+          <button id="speakBtn" class="btn btn-secondary">🔈 聽發音</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="submitBtn" class="btn btn-primary">送出答案</button>
+          <button id="nextBtn" class="btn btn-success hidden">下一題 ➜</button>
+        </div>
       </div>
 
-      <!-- 單字符文庫 -->
-      <div id="word-bank" class="word-box bank-box" aria-label="單字選項區"></div>
+      <div id="feedbackBox" class="feedback"></div>
+    </section>
 
-      <!-- 戰鬥結果與解析 -->
-      <div id="feedback-box" class="feedback hidden">
-        <p id="feedback-title"></p>
-        <p id="feedback-explanation"></p>
-        <button id="speak-btn" type="button" class="btn-secondary">🔊 聽語音詠唱</button>
+    <!-- Summary View -->
+    <section id="summaryView" class="hidden summary-card">
+      <h2 style="margin:0 0 6px;color:#1e3a5f;">🎉 挑戰完成！</h2>
+      <p style="margin:0;color:#64748b;" id="summarySubtitle">你可以截圖此成績單回傳給老師</p>
+
+      <div class="student-box">
+        <span style="font-weight:700;">班級座號姓名：</span>
+        <input type="text" id="studentNameInput" placeholder="例如：70105 王小明" />
       </div>
 
-      <!-- 操作按鈕 -->
-      <div class="action-buttons">
-        <button id="clear-btn" type="button" class="btn-outline">🔄 重排</button>
-        <button id="check-btn" type="button" class="btn-primary">⚔️ 發動攻擊（送出）</button>
-        <button id="next-btn" type="button" class="btn-success hidden">前進下一關 ➔</button>
-        <button id="retry-btn" type="button" class="btn-danger hidden">💖 復活重新挑戰</button>
+      <div class="summary-grid">
+        <div class="stat-box">
+          <div class="stat-label">總積分</div>
+          <div class="stat-value" id="sumScore">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">答對 / 總題數</div>
+          <div class="stat-value" id="sumCorrect">0 / 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">正確率</div>
+          <div class="stat-value" id="sumAcc">0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">過關總秒數</div>
+          <div class="stat-value" id="sumTotalTime">0 秒</div>
+        </div>
       </div>
-    </main>
+
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+        <button id="retryWrongBtn" class="btn btn-danger hidden">🔁 只練習答錯的題目</button>
+        <button id="playAgainBtn" class="btn btn-primary">再玩一次</button>
+        <button id="backMenuBtn" class="btn btn-secondary">回選單</button>
+      </div>
+    </section>
   </div>
 
-  <script src="script.js"></script>
+  <script>
+    const DATA = {
+      store: {
+        name: "便利商店對話篇",
+        items: [
+          { zh: "我正在列印我們的照片。", en: "I'm printing our photos.", distractors: ["print", "their", "your", "sending"] },
+          { zh: "這些照片要多少錢？", en: "How much did they cost?", distractors: ["do", "many", "costs", "spent"] },
+          { zh: "例如，我們可以寄包裹、取票，甚至繳費帳單。", en: "For example, we can send packages, get tickets, and even pay bills.", distractors: ["sent", "pays", "coins", "but", "letter"] },
+          { zh: "妳想買一些嗎？它們價格低廉，所以我們不用花太多的錢。", en: "Would you like to get some? The prices are low, so we don't have to spend a lot of money.", distractors: ["high", "because", "spent", "cheap", "many"] },
+          { zh: "大約 2 美元 50 分。", en: "They're about two dollars and 50 cents.", distractors: ["dollar", "cent", "We're", "15"] },
+          { zh: "別擔心。我們可以在這裡買雨傘。", en: "No worries. We can get umbrellas here.", distractors: ["worry", "umbrella", "there", "must"] },
+          { zh: "走過去大約兩分鐘。", en: "It takes about two minutes.", distractors: ["take", "hours", "They", "three"] }
+        ]
+      },
+      lesson5: {
+        name: "Lesson 5 團體談話篇",
+        items: [
+          { zh: "該上學了。", en: "Time for school.", distractors: ["to", "at", "bed", "class"] },
+          { zh: "媽媽，現在幾點了？", en: "Mom, what time is it?", distractors: ["day", "are", "when", "they"] },
+          { zh: "七點二十分。", en: "It's seven twenty.", distractors: ["twelve", "thirty", "six", "in"] },
+          { zh: "噢，順帶一提，今晚我可以參加學校的團體談話嗎？", en: "Oh, by the way, can I join the group chat at school tonight?", distractors: ["in", "on", "joined", "tomorrow", "today"] },
+          { zh: "是的，這是和美國學生進行的一場會議。", en: "Yes, it's a meeting with students from the USA.", distractors: ["student", "at", "for", "of", "party"] },
+          { zh: "今天是星期幾？", en: "What day is today?", distractors: ["time", "date", "tonight", "was"] },
+          { zh: "星期四。", en: "It's Thursday.", distractors: ["Tuesday", "Friday", "Monday", "on"] },
+          { zh: "團體談話在今晚九點鐘。", en: "It's at 9 o'clock in the evening.", distractors: ["on", "morning", "8", "afternoon"] },
+          { zh: "現在紐約市是早上八點鐘。我們一起向我們的朋友們說早安吧。", en: "It's 8 a.m. in New York City. Let's say good morning to our friends.", distractors: ["p.m.", "at", "evening", "friend", "for"] }
+        ]
+      },
+      reading: {
+        name: "Reading ＆ Read Up",
+        items: [
+          { zh: "起床了！今天是星期一。", en: "Rise and shine. Today is Monday.", distractors: ["Tuesday", "Sunday", "at", "on"] },
+          { zh: "臺北現在是早上七點鐘。", en: "It's seven o'clock in the morning in Taipei.", distractors: ["at", "evening", "on", "eight"] },
+          { zh: "在紐約市，Daniel 正和他的家人一起做晚餐。", en: "In New York City, Daniel is making dinner with his family.", distractors: ["make", "breakfast", "at", "her"] },
+          { zh: "巴黎現在才凌晨十二點。", en: "It's only 12 a.m. in Paris.", distractors: ["p.m.", "at", "Tokyo", "10"] },
+          { zh: "她正在去上學的路上。祝你有美好的一天！", en: "She is on her way to school. Have a nice day!", distractors: ["in", "his", "at", "night"] },
+          { zh: "我的兒子 Andy 正在組裝他的生日禮物——機器人。", en: "My son, Andy, is assembling a robot, his birthday gift.", distractors: ["assemble", "her", "are", "card"] },
+          { zh: "他正在幫忙 Andy。", en: "He is helping Andy.", distractors: ["help", "helps", "She", "are"] },
+          { zh: "我們現在正在準備除夕夜的晚餐。", en: "We are making New Year's Eve dinner now.", distractors: ["is", "make", "breakfast", "yesterday"] }
+        ]
+      },
+      grammar1: {
+        name: "Grammar 1 現在進行式",
+        items: [
+          { zh: "那些女孩正在做飯嗎？不，她們沒有。（她們正在寫卡片。）", en: "Are the girls cooking? No, they aren't. They are writing cards.", distractors: ["Is", "cook", "write", "isn't"] },
+          { zh: "Jenny 正在拍照嗎？是的，她正在拍照。", en: "Is Jenny taking photos? Yes, she is. She is taking photos.", distractors: ["Are", "take", "taking", "he"] },
+          { zh: "Emma 正在閱讀嗎？不，她沒有。（她正在跑步。）", en: "Is Emma reading? No, she isn't. She is running.", distractors: ["Are", "runing", "read", "aren't"] },
+          { zh: "他們正在做什麼？他們正在吃東西。", en: "What are they doing? They are eating.", distractors: ["is", "eat", "do", "We"] },
+          { zh: "Kevin 正在做什麼？他正在睡覺。", en: "What is Kevin doing? He is sleeping.", distractors: ["are", "sleep", "She", "do"] },
+          { zh: "那些年輕的男孩們正在做什麼？他們正在跳舞。", en: "What are the young boys doing? They are dancing.", distractors: ["is", "dance", "danceing", "He"] }
+        ]
+      },
+      grammar2: {
+        name: "Grammar 2 時間與星期",
+        items: [
+          { zh: "現在幾點了？現在十二點二十分。", en: "What time is it? It's twelve twenty.", distractors: ["day", "at", "thirty", "on"] },
+          { zh: "今天星期幾？今天星期三。", en: "What day is it? It's Wednesday.", distractors: ["time", "Tuesday", "Thursday", "on"] },
+          { zh: "數學課在幾點？在早上八點。", en: "What time is the math class? It's at eight a.m.", distractors: ["on", "in", "day", "p.m."] },
+          { zh: "籃球賽在幾點？在下午六點三十分。", en: "What time is the basketball game? It's at six thirty p.m.", distractors: ["on", "in", "a.m.", "day"] },
+          { zh: "籃球賽在星期幾？在星期二。", en: "What day is the basketball game? It's on Tuesday.", distractors: ["at", "in", "Thursday", "time"] },
+          { zh: "生日派對在星期幾？在星期日。", en: "What day is the birthday party? It's on Sunday.", distractors: ["at", "Saturday", "Monday", "time"] }
+        ]
+      }
+    };
+
+    let currentUnitKey = "store";
+    let questionPool = [];
+    let currentIndex = 0;
+    let score = 0;
+    let combo = 0;
+    let wrongList = [];
+    let answered = false;
+    let soundOn = true;
+    let usedHint = false;
+
+    let timeLimitPerQ = 30;
+    let qRemaining = 30;
+    let qTimerInterval = null;
+    let totalElapsedSec = 0;
+    let totalTimerInterval = null;
+
+    let targetTokens = [];
+    let bankTokens = [];
+    let selectedTokens = [];
+
+    const menuView = document.getElementById("menuView");
+    const gameView = document.getElementById("gameView");
+    const summaryView = document.getElementById("summaryView");
+    const menuBtn = document.getElementById("menuBtn");
+    const soundToggle = document.getElementById("soundToggle");
+
+    const progressText = document.getElementById("progressText");
+    const scoreText = document.getElementById("scoreText");
+    const comboText = document.getElementById("comboText");
+    const qTimerText = document.getElementById("qTimerText");
+    const totalTimerText = document.getElementById("totalTimerText");
+    const countdownTrack = document.getElementById("countdownTrack");
+    const countdownFill = document.getElementById("countdownFill");
+
+    const unitBadge = document.getElementById("unitBadge");
+    const distractorBadge = document.getElementById("distractorBadge");
+    const zhPrompt = document.getElementById("zhPrompt");
+    const answerZone = document.getElementById("answerZone");
+    const wordBank = document.getElementById("wordBank");
+    const feedbackBox = document.getElementById("feedbackBox");
+
+    const submitBtn = document.getElementById("submitBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const hintBtn = document.getElementById("hintBtn");
+    const speakBtn = document.getElementById("speakBtn");
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatMMSS(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function speakText(text) {
+      if (!soundOn || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function startTotalTimer() {
+      stopTotalTimer();
+      totalElapsedSec = 0;
+      totalTimerText.textContent = formatMMSS(0);
+      totalTimerInterval = setInterval(() => {
+        totalElapsedSec++;
+        totalTimerText.textContent = formatMMSS(totalElapsedSec);
+      }, 1000);
+    }
+
+    function stopTotalTimer() {
+      if (totalTimerInterval) {
+        clearInterval(totalTimerInterval);
+        totalTimerInterval = null;
+      }
+    }
+
+    function startQuestionTimer() {
+      stopQuestionTimer();
+      timeLimitPerQ = Number(document.getElementById("timeLimitSelect").value);
+      if (timeLimitPerQ <= 0) {
+        qTimerText.textContent = "不限時";
+        qTimerText.classList.remove("stat-timer-urgent");
+        countdownTrack.classList.add("hidden");
+        return;
+      }
+      countdownTrack.classList.remove("hidden");
+      qRemaining = timeLimitPerQ;
+      updateQTimerUI();
+      qTimerInterval = setInterval(() => {
+        qRemaining--;
+        updateQTimerUI();
+        if (qRemaining <= 0) {
+          stopQuestionTimer();
+          handleTimeOut();
+        }
+      }, 1000);
+    }
+
+    function stopQuestionTimer() {
+      if (qTimerInterval) {
+        clearInterval(qTimerInterval);
+        qTimerInterval = null;
+      }
+    }
+
+    function updateQTimerUI() {
+      qTimerText.textContent = `${Math.max(0, qRemaining)}s`;
+      const pct = timeLimitPerQ > 0 ? Math.max(0, (qRemaining / timeLimitPerQ) * 100) : 100;
+      countdownFill.style.width = `${pct}%`;
+      if (qRemaining <= 7) {
+        countdownFill.style.backgroundColor = "#dc2626";
+        qTimerText.classList.add("stat-timer-urgent");
+      } else if (qRemaining <= 15) {
+        countdownFill.style.backgroundColor = "#f59e0b";
+        qTimerText.classList.remove("stat-timer-urgent");
+      } else {
+        countdownFill.style.backgroundColor = "#16a34a";
+        qTimerText.classList.remove("stat-timer-urgent");
+      }
+    }
+
+    function startGame(unitKey, customItems = null) {
+      currentUnitKey = unitKey;
+      if (customItems) {
+        questionPool = shuffle(customItems);
+      } else if (unitKey === "all") {
+        questionPool = shuffle(Object.values(DATA).flatMap(u => u.items));
+      } else {
+        questionPool = shuffle(DATA[unitKey].items);
+      }
+
+      currentIndex = 0;
+      score = 0;
+      combo = 0;
+      wrongList = [];
+
+      menuView.classList.add("hidden");
+      summaryView.classList.add("hidden");
+      gameView.classList.remove("hidden");
+      menuBtn.classList.remove("hidden");
+
+      startTotalTimer();
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      answered = false;
+      usedHint = false;
+      const item = questionPool[currentIndex];
+
+      progressText.textContent = `${currentIndex + 1} / ${questionPool.length}`;
+      scoreText.textContent = score;
+      comboText.textContent = combo >= 2 ? `(${combo} 連擊!)` : "";
+      unitBadge.textContent = currentUnitKey === "all" ? "綜合測驗" : DATA[currentUnitKey].name;
+      zhPrompt.textContent = item.zh;
+
+      feedbackBox.className = "feedback";
+      feedbackBox.innerHTML = "";
+      submitBtn.classList.remove("hidden");
+      nextBtn.classList.add("hidden");
+      clearBtn.disabled = false;
+      hintBtn.disabled = false;
+
+      targetTokens = item.en.trim().split(/\s+/);
+      let cards = targetTokens.map((w, i) => ({ id: `t_${i}`, text: w, isDistractor: false }));
+
+      const useDistractors = document.getElementById("distractorToggle").checked;
+      const dCount = Number(document.getElementById("distractorCountSelect").value);
+      if (useDistractors && item.distractors && item.distractors.length > 0) {
+        const picked = shuffle(item.distractors).slice(0, dCount);
+        picked.forEach((dw, i) => {
+          cards.push({ id: `d_${i}`, text: dw, isDistractor: true });
+        });
+        distractorBadge.textContent = `⚡ 含 ${picked.length} 個干擾字`;
+        distractorBadge.classList.remove("hidden");
+      } else {
+        distractorBadge.classList.add("hidden");
+      }
+
+      bankTokens = shuffle(cards);
+      selectedTokens = [];
+      renderTokens();
+      startQuestionTimer();
+    }
+
+    function renderTokens() {
+      answerZone.innerHTML = "";
+      selectedTokens.forEach((tok) => {
+        const btn = document.createElement("button");
+        btn.className = "chip in-answer";
+        btn.textContent = tok.text;
+        btn.onclick = () => {
+          if (answered) return;
+          selectedTokens = selectedTokens.filter((t) => t.id !== tok.id);
+          bankTokens.push(tok);
+          renderTokens();
+        };
+        answerZone.appendChild(btn);
+      });
+
+      wordBank.innerHTML = "";
+      bankTokens.forEach((tok) => {
+        const btn = document.createElement("button");
+        btn.className = "chip";
+        btn.textContent = tok.text;
+        btn.onclick = () => {
+          if (answered) return;
+          bankTokens = bankTokens.filter((t) => t.id !== tok.id);
+          selectedTokens.push(tok);
+          renderTokens();
+        };
+        wordBank.appendChild(btn);
+      });
+    }
+
+    function checkAnswer() {
+      if (answered || selectedTokens.length === 0) return;
+
+      stopQuestionTimer();
+      answered = true;
+      const item = questionPool[currentIndex];
+      const userSentence = selectedTokens.map((t) => t.text).join(" ");
+      const usedDistractors = selectedTokens.filter((t) => t.isDistractor).map((t) => t.text);
+
+      clearBtn.disabled = true;
+      hintBtn.disabled = true;
+      submitBtn.classList.add("hidden");
+      nextBtn.classList.remove("hidden");
+
+      if (userSentence === item.en) {
+        combo++;
+        const timeBonus = timeLimitPerQ > 0 ? Math.min(30, qRemaining) : 0;
+        const gain = (usedHint ? 70 : 100) + (combo >= 2 ? combo * 10 : 0) + timeBonus;
+        score += gain;
+        scoreText.textContent = score;
+        comboText.textContent = combo >= 2 ? `(${combo} 連擊!)` : "";
+        feedbackBox.className = "feedback ok";
+        feedbackBox.innerHTML = `✅ 答對了！ +${gain} 分${timeBonus ? `（含速度獎勵 +${timeBonus}）` : ""}<span class="ans-text">${item.en}</span>`;
+        speakText(item.en);
+      } else {
+        combo = 0;
+        comboText.textContent = "";
+        wrongList.push(item);
+        const trapHtml = usedDistractors.length > 0
+          ? `<span class="trap-text">⚠️ 你誤用了干擾字：${usedDistractors.join(", ")}</span>`
+          : "";
+        feedbackBox.className = "feedback err";
+        feedbackBox.innerHTML = `❌ 順序或字詞有誤！${trapHtml}<span class="ans-text">正確答案：${item.en}</span>`;
+        speakText(item.en);
+      }
+    }
+
+    function handleTimeOut() {
+      if (answered) return;
+      answered = true;
+      combo = 0;
+      comboText.textContent = "";
+      const item = questionPool[currentIndex];
+      wrongList.push(item);
+
+      clearBtn.disabled = true;
+      hintBtn.disabled = true;
+      submitBtn.classList.add("hidden");
+      nextBtn.classList.remove("hidden");
+
+      feedbackBox.className = "feedback err";
+      feedbackBox.innerHTML = `⏰ 時間到！本題列入錯題重練。<span class="ans-text">正確答案：${item.en}</span>`;
+      speakText(item.en);
+    }
+
+    function showSummary() {
+      stopQuestionTimer();
+      stopTotalTimer();
+      gameView.classList.add("hidden");
+      summaryView.classList.remove("hidden");
+
+      const total = questionPool.length;
+      const correct = total - wrongList.length;
+      const acc = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById("sumScore").textContent = score;
+      document.getElementById("sumCorrect").textContent = `${correct} / ${total}`;
+      document.getElementById("sumAcc").textContent = `${acc}%`;
+      document.getElementById("sumTotalTime").textContent = `${totalElapsedSec} 秒 (${formatMMSS(totalElapsedSec)})`;
+
+      const retryBtn = document.getElementById("retryWrongBtn");
+      if (wrongList.length > 0) {
+        retryBtn.classList.remove("hidden");
+        retryBtn.textContent = `🔁 只練習答錯的 ${wrongList.length} 題`;
+      } else {
+        retryBtn.classList.add("hidden");
+      }
+    }
+
+    document.querySelectorAll(".unit-card").forEach((card) => {
+      card.addEventListener("click", () => startGame(card.dataset.unit));
+    });
+
+    submitBtn.addEventListener("click", checkAnswer);
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex++;
+      if (currentIndex >= questionPool.length) {
+        showSummary();
+      } else {
+        loadQuestion();
+      }
+    });
+
+    clearBtn.addEventListener("click", () => {
+      if (answered) return;
+      bankTokens = shuffle([...bankTokens, ...selectedTokens]);
+      selectedTokens = [];
+      renderTokens();
+    });
+
+    hintBtn.addEventListener("click", () => {
+      if (answered) return;
+      const nextPos = selectedTokens.length;
+      if (nextPos >= targetTokens.length) return;
+      for (let i = 0; i < nextPos; i++) {
+        if (selectedTokens[i].text !== targetTokens[i]) {
+          bankTokens = shuffle([...bankTokens, ...selectedTokens]);
+          selectedTokens = [];
+          break;
+        }
+      }
+      const needIdx = selectedTokens.length;
+      const neededWord = targetTokens[needIdx];
+      const foundIdx = bankTokens.findIndex((t) => !t.isDistractor && t.text === neededWord);
+      if (foundIdx !== -1) {
+        const [tok] = bankTokens.splice(foundIdx, 1);
+        selectedTokens.push(tok);
+        usedHint = true;
+        renderTokens();
+      }
+    });
+
+    speakBtn.addEventListener("click", () => {
+      speakText(questionPool[currentIndex].en);
+    });
+
+    soundToggle.addEventListener("click", () => {
+      soundOn = !soundOn;
+      soundToggle.textContent = soundOn ? "🔊 音效開" : "🔇 音效關";
+    });
+
+    function goMenu() {
+      stopQuestionTimer();
+      stopTotalTimer();
+      gameView.classList.add("hidden");
+      summaryView.classList.add("hidden");
+      menuView.classList.remove("hidden");
+      menuBtn.classList.add("hidden");
+    }
+
+    menuBtn.addEventListener("click", goMenu);
+    document.getElementById("backMenuBtn").addEventListener("click", goMenu);
+    document.getElementById("playAgainBtn").addEventListener("click", () => startGame(currentUnitKey));
+    document.getElementById("retryWrongBtn").addEventListener("click", () => startGame(currentUnitKey, [...wrongList]));
+  </script>
 </body>
 </html>
-
+目前顯示的是「index (1).html」。
